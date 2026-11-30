@@ -170,7 +170,7 @@ final class MonitorEngine: ObservableObject {
         if account.pinned && account.enabled && accounts.filter({ $0.id != account.id && $0.pinned && $0.enabled }).count >= 3 {
             throw MonitorError.message(L("You can pin up to 3. Unpin another one first"))
         }
-        if account.authentication == .local && ["codex", "claude", "cursor", "copilot", "kiro", "windsurf"].contains(account.sourceID),
+        if account.authentication == .local && ["codex", "claude", "cursor", "copilot", "kiro", "windsurf", "antigravity"].contains(account.sourceID),
            accounts.contains(where: { $0.id != account.id && $0.enabled && $0.sourceID == account.sourceID && $0.authentication == .local && $0.credentialPath == account.credentialPath }) {
             throw MonitorError.message(L("This local sign-in is already added. For another account, choose separate credentials or a different profile file"))
         }

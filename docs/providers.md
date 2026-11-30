@@ -21,7 +21,7 @@ CI 在每次推送时运行单元测试和 Universal 2 构建，测试使用合�
 | zenmux | ZenMux | Management API 订阅窗口 | Management API Key；此适配器不承诺普通推理 Key 可查询 |
 | copilot | GitHub Copilot | copilot_internal/user；quota snapshots | 设备授权、当前本机 Copilot 或 OAuth Token；不是普通 PAT 的通用能力 |
 | gemini | Gemini CLI | loadCodeAssist / retrieveUserQuota；模型额度 | CLI OAuth 或独立账户；过期时通过原工具续期 |
-| antigravity | Antigravity | fetchAvailableModels；返回的模型额度 | 独立 Google OAuth／项目；与 Gemini CLI 保持独立，不复用其默认账户 |
+| antigravity | Antigravity | 默认用 `agy -p /usage` 查询 5 小时及周额度，失败时读取 IDE 缓存。手动模式使用 `fetchAvailableModels` | 本机模式复用已登录的 agy 或 IDE，无需选择授权文件。IDE 缓存可能陈旧。可指定 agy 可执行文件或 IDE 的 `state.vscdb` |
 | cursor | Cursor | usage-summary；套餐与按量费用 | Cursor 明文应用／CLI 登录态或网页 Cookie；加密应用 Token 不自行解密，改用网页登录 |
 | windsurf | Windsurf | 本地 plan cache 或网页 protobuf PlanStatus | 本机缓存可能陈旧；网页模式需要 devin_* 四项会话包 |
 | kiro | Kiro | 已登录 kiro-cli 的 /usage 输出 | CLI 输出格式需要匹配；调用可能由 CLI 创建空会话，应用不删除原工具会话 |

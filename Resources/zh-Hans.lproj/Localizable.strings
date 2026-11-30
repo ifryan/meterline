@@ -61,6 +61,7 @@
 "CC Switch usage export" = "CC Switch 用量导出";
 "Cache read (optional)" = "缓存读取（可选）";
 "Cache write (optional)" = "缓存写入（可选）";
+"Cached quotas from Antigravity IDE. They may be out of date." = "Antigravity IDE 的本机额度缓存，可能已过期。";
 "Cancel" = "取消";
 "Card %@ has an unknown expiry" = "第 %@ 张到期时间未知";
 "Cards: %@" = "%@ 张";
@@ -69,6 +70,7 @@
 "Choose a CC Switch usage export in CSV or JSON. Imported read-only, without reading its credential database" = "选择 CC Switch 用量导出的 CSV / JSON 文件，只读导入；不读取其密钥数据库";
 "Choose a source under Add connection. Each one refreshes on its own and can be pinned" = "从添加连接中选择来源，配置后可独立刷新和固定显示";
 "Choose file…" = "选择文件…";
+"Choose the agy executable or the Antigravity IDE state.vscdb file" = "请选择 agy 可执行文件或 Antigravity IDE 的 state.vscdb 文件";
 "Choose this account's own OAuth JSON file" = "请选择此账户自己的 OAuth JSON 文件";
 "Claude %@%% left" = "Claude 剩余 %@%%";
 "Claude Code session token is unavailable" = "Claude Code 会话令牌不可用";
@@ -226,6 +228,7 @@
 "Local logs" = "本地日志";
 "Local mode reads only the current Codex CLI account. Separate accounts can use their own auth.json or an OAuth access token (not an OpenAI API key)" = "本机模式只读取当前 Codex CLI 账户；独立账户可指定 auth.json，或填写 OAuth Access Token（不是 OpenAI API Key）";
 "Local mode reads the app cache, which may be stale. Web mode uses a JSON session bundle with the four devin_* fields" = "本机模式读取应用缓存（可能陈旧）；网页模式使用含 devin_* 四项的 JSON 会话包";
+"Local mode uses the signed-in agy CLI first, then the Antigravity IDE cache. Set a path to use a specific CLI or IDE database." = "本机模式优先查询已登录的 agy CLI，其次读取 Antigravity IDE 缓存。可指定 CLI 或 IDE 数据库路径。";
 "Logs, exports, and provider bills are counted separately. Bills follow the current connection's identity, so nothing is counted twice" = "日志、导出、服务商账单分别统计；账单按当前连接身份查看，避免重复汇总";
 "Magpie connections need a local address or an HTTPS service" = "Magpie 连接需使用本机地址或 HTTPS 服务";
 "Magpie couldn't query this source, so the data shown may be stale" = "Magpie 此来源查询失败，所示数据可能陈旧";
@@ -246,6 +249,7 @@
 "MiniMax returned no valid plan. Check your Coding Plan key" = "MiniMax 未返回有效套餐，请检查 Coding Plan Key";
 "Model" = "模型";
 "Model Studio console cookie or plan key" = "Model Studio 控制台 Cookie 或套餐 Key";
+"Model group quotas from the signed-in agy CLI" = "已登录的 agy CLI 提供的模型组额度";
 "Model names must be unique, and cache prices can't be negative" = "模型名不能重复，缓存单价需为非负数";
 "Model names must match exactly. Missing prices or cache prices stay unknown. Subscription costs estimated at API prices aren't what you actually pay." = "模型名精确匹配；没有价格或缺少缓存价格时保留未知。订阅按 API 价估算的费用不代表实付账单。";
 "Model prices need an exact model name and non-negative values" = "模型价格需包含精确模型名及非负数值";
@@ -344,11 +348,11 @@
 "Scale factor" = "缩放系数";
 "Search sources or accounts" = "搜索来源或账户";
 "Select All" = "全选";
-"Separate Google OAuth access token or credential file, kept apart from Gemini CLI accounts and quota" = "独立 Google OAuth Access Token / 凭据文件；保持与 Gemini CLI 的账户及额度分离";
 "Separate account file" = "独立账户文件";
 "Service URL" = "服务地址";
 "Set up a query form and field mapping. Credentials only work as header placeholders" = "配置查询表单和字段映射；凭据仅支持请求头占位符";
 "Shown in each source's own billing period, separate from the log statistics above. A key's balance and the account balance aren't added together." = "按各来源自己的账期展示，与上方日志统计分开；同一 Key 与账户余额也不相加。";
+"Sign in to agy or open Antigravity IDE to sync its model quotas" = "请先登录 agy，或打开 Antigravity IDE 同步模型额度";
 "Sign in with GitHub" = "使用 GitHub 登录";
 "Sign in with GitHub Device Flow or use an existing Copilot OAuth token. A regular PAT may not have Copilot access" = "使用 GitHub Device Flow 登录，或已有 Copilot OAuth Token；普通 PAT 不保证有 Copilot 权限";
 "Sign-in canceled" = "登录已取消";

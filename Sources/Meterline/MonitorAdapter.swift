@@ -22,6 +22,7 @@ struct MonitorAdapter: Sendable {
                 fetchedAt: snapshot.capturedAt, identity: identity)
         }
         if account.sourceID == "kiro" { return try await ToolProviders.kiro(account) }
+        if account.sourceID == "antigravity", account.authentication == .local { return try await AntigravityLocal.fetch(account) }
         if account.sourceID == "windsurf", account.authentication == .local { return try await ToolProviders.windsurfLocal(account) }
         if account.sourceID == "cc-switch" { return try await ToolProviders.importedUsage(account) }
         var secrets = try await Task.detached(priority: .utility) {

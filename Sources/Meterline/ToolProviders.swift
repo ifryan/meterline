@@ -114,7 +114,7 @@ enum ToolProviders {
         let raw = try await MonitorHTTP.shared.data(request)
         let fields = try ProtoFields.decode(raw)
         // PlanStatus is carried in field 1; counters are documented by the service wire schema.
-        let nested = try fields.bytes[1].flatMap { try ProtoFields.decode($0) } ?? fields
+        let nested = try fields.message(1) ?? fields
         var metrics: [MonitorMetric] = []
         for (key, resetKey, title, minutes) in [(14, 17, L("Daily"), 1_440), (15, 18, L("Weekly"), 10_080)] {
             if let remaining = nested.numbers[key] {
@@ -276,7 +276,12 @@ enum ToolProviders {
 
 struct ProtoFields {
     var numbers: [Int: UInt64] = [:]
-    var bytes: [Int: Data] = [:]
+    var bytes: [Int: [Data]] = [:]
+    var fixed32: [Int: UInt32] = [:]
+
+    func data(_ field: Int) -> Data? { bytes[field]?.last }
+    func message(_ field: Int) throws -> ProtoFields? { try data(field).map { try Self.decode($0) } }
+
     static func varint(_ value: UInt64) -> Data {
         var number = value
         var result = Data()
@@ -309,8 +314,14 @@ struct ProtoFields {
             case 2:
                 let length = try read()
                 guard length <= UInt64(bytes.count - offset) else { throw MonitorError.invalidResponse }
-                result.bytes[field] = Data(bytes[offset..<offset + Int(length)]); offset += Int(length)
-            case 5: offset += 4
+                result.bytes[field, default: []].append(Data(bytes[offset..<offset + Int(length)]))
+                offset += Int(length)
+            case 5:
+                guard bytes.count - offset >= 4 else { throw MonitorError.invalidResponse }
+                result.fixed32[field] = bytes.withUnsafeBytes {
+                    UInt32(littleEndian: $0.loadUnaligned(fromByteOffset: offset, as: UInt32.self))
+                }
+                offset += 4
             default: throw MonitorError.invalidResponse
             }
             guard offset <= bytes.count else { throw MonitorError.invalidResponse }

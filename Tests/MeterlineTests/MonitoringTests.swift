@@ -58,6 +58,40 @@ final class MonitoringTests: XCTestCase {
         XCTAssertEqual(metrics.first(where: { $0.durationMinutes == 10_080 })?.remainingPercent, 88)
     }
 
+    func testAntigravityCLIReadsQuotaWindowsAndOmitsEpochReset() {
+        let output = """
+        Test model group\tWeekly Limit Remaining\t42%\t2027-01-15T08:00:00Z
+        Test model group\tFive Hour Limit Remaining\t0%\t1970-01-01T00:00:00Z
+        Unknown model group\tWeekly Limit Remaining\tN/A\t1970-01-01T00:00:00Z
+        """
+        let metrics = AntigravityLocal.cliMetrics(output)
+        XCTAssertEqual(metrics.map(\.durationMinutes), [10_080, 300])
+        XCTAssertEqual(metrics.map(\.remainingPercent), [42, 0])
+        XCTAssertEqual(metrics.first?.resetsAt, Date(timeIntervalSince1970: 1_800_000_000))
+        XCTAssertNil(metrics.last?.resetsAt)
+    }
+
+    func testAntigravityIDEKeepsRepeatedModelsAndReadsFixed32Quota() throws {
+        func message(_ field: Int, _ content: Data) -> Data {
+            ProtoFields.varint(UInt64(field << 3 | 2)) + ProtoFields.varint(UInt64(content.count)) + content
+        }
+        func model(_ label: String, id: UInt64, fraction: Float) -> Data {
+            var bits = fraction.bitPattern.littleEndian
+            let quota = Data([0x0D]) + withUnsafeBytes(of: &bits) { Data($0) }
+                + message(2, ProtoFields.varintField(1, 1_800_000_000))
+            return message(1, ProtoFields.string(1, label) + message(2, ProtoFields.varintField(1, id)) + message(15, quota))
+        }
+        let models = model("First model", id: 21, fraction: 0.25) + model("Second model", id: 22, fraction: 0)
+        let status = message(33, models).base64EncodedString()
+        let cache = message(1, message(2, ProtoFields.string(1, status))).base64EncodedString()
+
+        let metrics = try AntigravityLocal.ideMetrics(cache)
+        XCTAssertEqual(metrics.map(\.id), ["ide.21", "ide.22"])
+        XCTAssertEqual(metrics.map(\.title), ["First model", "Second model"])
+        XCTAssertEqual(metrics.map(\.remainingPercent), [25, 0])
+        XCTAssertEqual(metrics.first?.resetsAt, Date(timeIntervalSince1970: 1_800_000_000))
+    }
+
     func testRegistryAndAccountNormalizationKeepInstancesSeparate() {
         XCTAssertEqual(Set(SourceRegistry.all.map(\.id)).count, SourceRegistry.all.count)
         var configuration = MonitorConfiguration(accounts: (0..<5).map {

@@ -177,6 +177,12 @@ struct AccountEditorView: View {
                         Picker(L("Sign-in method"), selection: $account.authentication) {
                             ForEach(source.authentication, id: \.self) { mode in Text(mode.title).tag(mode) }
                         }
+                        .onChange(of: account.authentication) { previous, current in
+                            if account.sourceID == "antigravity", previous == .local || current == .local {
+                                account.credentialPath = ""
+                                enteredSecrets.removeAll()
+                            }
+                        }
                         Text(source.help).font(.caption).foregroundStyle(.secondary)
                     }
                     if account.authentication == .oauthFile || (account.authentication == .local && !["claude", "copilot"].contains(account.sourceID)) {
